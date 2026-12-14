@@ -1,0 +1,13 @@
+*.exe
+*.zip
+*.log
+__pycache__/
+.venv/
+.env
+.env.*
+! .env.example
+*.pem
+*.key
+*.pfx
+local-data/
+node_modules/

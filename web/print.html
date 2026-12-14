@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nayan AI · Paper communication board</title>
+<link rel="stylesheet" href="fonts/naskh.css">
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2)}
+@page{size:A4 portrait;margin:10mm}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3fb;color:#10182f;font:600 16px Manrope,Arial,sans-serif}
+main,nav{width:min(100%,190mm);margin:20px auto}
+section{background:white;padding:16px;break-after:page}
+section:last-child{break-after:auto}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0}p{margin:10px 0}
+article{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+div{height:43mm;border:1.5px solid #38466e;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;text-align:center;line-height:1.18;font-size:18px;padding:4px}
+b{font-size:24px;line-height:1.45}
+small{font-size:14px}
+footer{font-size:13px;margin-top:12px}
+button{padding:12px;background:#263c95;color:white;font:inherit;border-radius:8px;border:none;cursor:pointer}
+@media print{nav{display:none}main,body,section{margin:0;padding:0}}
+@media screen and (max-width:540px){article{grid-template-columns:repeat(2,1fr)}nav{padding:0 14px}}
+</style>
+<nav>Use on paper or point directly to a card.<button onclick="window.print()">Print board</button></nav>
+<main></main>
+<script src="board.js"></script>
+<script>
+const pages=[
+['Everyday needs',['family','comfort','help']],
+['Conversation',['people','talk','questions']],
+['Environment & feelings',['room','feelings','preferences']],
+['Daily life',['routine','activities','study']]
+];
+pages.forEach(([title,keys],i)=>{
+  const cards=[...Board.groups.replies.slice(0,2),['Stop','رک جائیں','Ruk jayein','','','','pause'],...keys.flatMap(k=>Board.groups[k])];
+  document.querySelector('main').insertAdjacentHTML('beforeend',`<section>
+  <header><h1>NAYAN AI &nbsp; / &nbsp; ${title}</h1><span>${i+1} / 4</span></header>
+  <p>Agree on a yes and no signal first. Point to each choice and wait for a response.</p>
+  <article>${cards.map(c=>`<div>${Board.icon(c[6])}${c[0]}<b lang="ur" dir="rtl">${c[1]}</b><small>${c[2]}</small></div>`).join('')}</article>
+  <footer>Read the selection back. Ask for confirmation. Silence never means yes.<span>Research prototype</span></footer>
+  </section>`);
+});
+</script>
+</html>

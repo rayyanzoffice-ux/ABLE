@@ -1,0 +1,5 @@
+# HackDay submission notes
+
+Official participant rulebook v1.0 (December 15, 2026): mandatory public source repository, recognized open-source license, meaningful original work and functional demo, README and attribution, no exposed credentials, accurate team contributions. AWS and Kiro are optional. Suggested track: Education & Accessibility; secondary relevance: Community & Social Impact. Submit via the organizer's form on December 15. Evaluation is listed at 10 am. The form requires project name and description, actual team member names and individual contributions, public source URL, problem, solution, technology stack, license, setup, demo, and AWS/Kiro usage if applicable.
+
+Problem: people with speech and motor limitations may struggle to communicate specific needs and correct misunderstandings. Solution: a local picture-and-text board with selectable access methods, clear multilingual messages, caregiver response and demo emergency coordination. Show working functionality and state its limitations. No clinical trial or AWS usage is claimed. The official form and team declaration remain the participants' responsibility.

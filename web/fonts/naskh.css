@@ -1,0 +1,3 @@
+@font-face{font-family:Naskh;src:url(NotoNaskhArabic-Regular.ttf) format('truetype');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Naskh;src:url(NotoNaskhArabic-Bold.ttf) format('truetype');font-weight:600 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+:lang(ur),[dir=rtl],[dir=rtl] button,[dir=rtl] input,[dir=rtl] textarea{font-family:Naskh,"Segoe UI",sans-serif;letter-spacing:normal}

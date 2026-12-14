@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAYAN Care | Ward overview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#17363b;font:15px system-ui,sans-serif}header{display:flex;align-items:center;gap:18px;background:#12373d;color:white;padding:18px 28px}header strong{font-size:24px}header span{opacity:.75}header a{color:white;margin-left:auto}main{max-width:1600px;margin:auto;padding:22px}h1{font-size:28px;margin:0 0 5px}p{margin:8px 0 18px;color:#52666b}.beds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bed{background:white;border:1px solid #c5d6d8;border-radius:12px;padding:16px}.bed.selected{border:2px solid #148778;padding:15px}.bed h2{margin:0 0 6px;font-size:18px}.bed .counts{display:flex;gap:16px;margin:14px 0}.bed .counts strong{display:block;font-size:22px}.flag{color:#a65308}button,a{cursor:pointer}button{font:inherit;border:1px solid #b5c9ca;background:white;border-radius:8px;padding:8px 12px;color:#12373d}button.primary{background:#127c70;color:white;border-color:#127c70}a.open{color:#126f65;display:inline-block;font-size:13px;padding:8px}.bed small{color:#65777a}.pane{border:1px solid #c5d6d8;border-radius:12px;overflow:hidden;background:white;margin-top:14px}iframe{width:100%;height:76vh;border:0;display:block}iframe[hidden]{display:none}.status{font-size:13px;margin-top:4px}.hint{font-size:13px}@media(max-width:720px){main{padding:12px}.beds{grid-template-columns:1fr}.bed .counts{margin:8px 0}header{padding:12px;gap:10px}header span{display:none}iframe{height:85vh}}
+#wardAlert:not([hidden]){background:#a52a24;color:white;padding:16px;margin:12px 0;border-radius:10px;font-weight:bold}#wardSound{margin-left:auto}header a{margin-left:0}</style><header><strong>NAYAN Care</strong><span>Ward coordination • local research demo</span><button id="wardSound">Enable ward sound</button><a href="/">Patient board</a></header>
+<main><h1>Ward overview</h1><p>Three independent patient boards. Pair each bed separately. Select a bed to manage its requests.</p><div id="wardAlert" hidden><strong id="wardAlertText" role="alert"></strong><button id="wardStop" type="button">Mute locally</button><span id="wardCancelStatus" role="status"></span></div><div class="beds" id="beds"></div><p class="hint">Priority flags identify certain reported words only, not clinical triage. Use fictional data. This is not a nurse-call replacement. A connection indicator reflects a device session, not staff presence.</p><div class="pane" id="panes"></div></main>
+<script>
+const ports=[8743,8753,8763], statuses=ports.map(()=>({paired:false,online:false,open:0,flagged:0,unread:0,emergencies:0}));let selected=0;
+const origin=i=>'http://127.0.0.1:'+ports[i];
+const beds=document.querySelector('#beds'),panes=document.querySelector('#panes');
+let ctx=null,ring=null,stopWardSiren=null;const wardMuted=new Set();
+function createSiren(ctx){
+ if(!ctx||ctx.state!=='running')return null;
+ const carrier=ctx.createOscillator(), sweep=ctx.createOscillator(), depth=ctx.createGain(), volume=ctx.createGain();
+ carrier.type='triangle';carrier.frequency.value=820;sweep.type='sine';sweep.frequency.value=0.9;depth.gain.value=320;
+ sweep.connect(depth).connect(carrier.frequency);carrier.connect(volume).connect(ctx.destination);
+ volume.gain.setValueAtTime(0,ctx.currentTime);volume.gain.linearRampToValueAtTime(0.24,ctx.currentTime+0.06);
+ carrier.start();sweep.start();
+ return ()=>{try{volume.disconnect();carrier.stop();sweep.stop();carrier.disconnect();sweep.disconnect();depth.disconnect()}catch{}};
+}
+
+function chime(repeat=false){
+ if(!ctx||ctx.state!=='running')return;
+ if(repeat){if(!stopWardSiren)stopWardSiren=createSiren(ctx);return}
+ for(let i=0;i<(repeat?3:2);i++){
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.22;
+ o.frequency.value=repeat?(i%2?900:650):500+i*200;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.17);
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.19);
+ }
+}
+document.querySelector('#wardSound').onclick=async()=>{if(ctx){stopWardAudio();await ctx.close();ctx=null;document.querySelector('#wardSound').textContent='Enable ward sound'}else{ctx=new AudioContext();await ctx.resume();chime();updateAlerts();document.querySelector('#wardSound').textContent='Ward sound on'}};
+function stopWardAudio(){clearInterval(ring);ring=null;stopWardSiren?.();stopWardSiren=null}
+function alarmKeys(){return statuses.flatMap((s,i)=>s.paired?(s.emergencyIds||[]).map(id=>i+':'+id):[])}
+document.querySelector('#wardStop').onclick=()=>{alarmKeys().forEach(k=>wardMuted.add(k));updateAlerts()};
+function updateAlerts(){
+ const flagged=statuses.map((s,i)=>({s,i})).filter(({s})=>s.paired&&(s.openEmergencyIds||[]).length>0);
+ const el=document.querySelector('#wardAlert');
+ el.hidden=!flagged.length;document.querySelector('#wardAlertText').textContent=flagged.length?'DEMO SOS · '+flagged.map(({s,i})=>'Bed '+(i+1)+' awaiting acknowledgement'+(!s.online?' (connection uncertain)':'')).join(' · '):'';
+ const sounding=alarmKeys().some(k=>!wardMuted.has(k));const button=document.querySelector('#wardStop');button.disabled=!sounding;button.textContent=sounding?'Mute locally':'Alarm stopped';if(sounding&&!ring){chime(true);ring=setInterval(()=>chime(true),1000)}else if(!sounding)stopWardAudio();if(flagged.length&&!sounding)document.querySelector('#wardAlertText').textContent+=' · Alarm stopped locally; requests still active';
+}
+
+for(let i=0;i<ports.length;i++){let frame=document.createElement('iframe');frame.title='Bed '+(i+1)+' caregiver';frame.src=origin(i)+'/care.html';frame.hidden=i!==0;panes.append(frame)}
+function paint(){beds.replaceChildren();statuses.forEach((s,i)=>{const box=document.createElement('article');box.className='bed'+(i===selected?' selected':'');const name=document.createElement('h2');name.textContent='Bed '+String(i+1).padStart(2,'0')+(s.paired&&s.alias?' · '+s.alias:'');box.append(name);const status=document.createElement('div');status.className='status';status.textContent=s.online?(s.paired?'Paired · relay online':'Ready to pair'):'Relay offline / connecting';box.append(status);const counts=document.createElement('div');counts.className='counts';for(const [label,key] of [['Open','open'],['SOS','emergencies'],['Unread','unread']]){const c=document.createElement('div');if(key==='emergencies')c.className='flag';const n=document.createElement('strong');n.textContent=s.paired&&s.online?String(s[key]):'—';const l=document.createElement('small');l.textContent=label;c.append(n,l);counts.append(c)}box.append(counts);const button=document.createElement('button');button.className=i===selected?'primary':'';button.textContent=i===selected?'Viewing bed':'Manage bed';button.onclick=()=>{selected=i;[...panes.children].forEach((f,j)=>f.hidden=j!==i);paint()};box.append(button);if((s.openEmergencyIds||[]).length){const cancel=document.createElement('button');cancel.textContent='Cancel Emergency · Bed '+(i+1);cancel.disabled=!s.online;cancel.onclick=()=>{document.querySelector('#wardCancelStatus').textContent='Cancelling bed '+(i+1)+' on all devices…';panes.children[i].contentWindow.postMessage({type:'nayan-ward-cancel',id:s.openEmergencyIds[0]},origin(i))};box.append(cancel)}const a=document.createElement('a');a.className='open';a.href=origin(i)+'/';a.target='_blank';a.rel='noopener';a.textContent='Open patient board ↗';box.append(a);beds.append(box)})}
+window.addEventListener('message',e=>{const i=ports.findIndex((_,j)=>e.origin===origin(j)&&e.source===panes.children[j].contentWindow);if(i<0)return;if(e.data?.type==='nayan-ward-cancel-result'){document.querySelector('#wardCancelStatus').textContent=e.data.ok?'Cancellation sent to bed '+(i+1):'Cancellation not confirmed; retry';return}if(e.data?.type==='nayan-ward-silence'){(e.data.ids||[]).forEach(id=>wardMuted.add(i+':'+id));updateAlerts();return}if(e.data?.type!=='nayan-ward-status')return;const prev=statuses[i];statuses[i]={...e.data};if(prev.paired&&e.data.paired&&e.data.lastIncoming&&e.data.lastIncoming!==prev.lastIncoming&&!e.data.emergencies)chime();paint();updateAlerts()});paint();
+</script></html>

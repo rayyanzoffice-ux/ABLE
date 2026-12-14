@@ -1,0 +1,3 @@
+# Dependencies
+
+Go 1.23+ standard library, Python 3.10+ standard library, modern Chromium browser, MediaPipe Tasks Vision 0.10.22-rc.20250304 and the local Face Landmarker task, bundled Manrope and Noto Naskh fonts. Browser speech synthesis and existing generated audio provide speech. System emoji fonts are used for pictograms; no font files are added for them. Web Audio generates sirens. See THIRD_PARTY_NOTICES.md and MODEL_LICENSES.md. Automated tests require Python Playwright and Chromium; Node.js is optional for JS checks. No external network is needed at runtime.

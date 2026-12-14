@@ -1,0 +1,3 @@
+# Security boundary
+
+The ward edition binds relay and frontend ports to loopback only. Use fictional aliases and requests on a trusted computer. Never expose it publicly, use real patient data, or connect it to an actual emergency system. The local operator/process is trusted. Temporary six-digit pairing and session tokens are not production authentication; all partners in a single bed session see its history. Browser storage is not encrypted. No professional security audit or clinical validation has been completed. Keep the firewall on. The camera processes frames in the browser and does not transmit them. No cloud service is configured.
