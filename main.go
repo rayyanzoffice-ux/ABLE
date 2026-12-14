@@ -406,9 +406,9 @@ func main() {
 		log.Fatal("Port unavailable. Check for an existing NAYAN window. ", err)
 	}
 	fmt.Println("NAYAN AI | Research prototype • fictional data only. Use an isolated, trusted private Wi-Fi network. LAN uses HTTP.")
-	fmt.Println("Patient:", base, "
-Care:", urls, "
-Keep this window open. Press Ctrl+C to end.")
+	fmt.Println("Patient:", base)
+	fmt.Println("Care:", urls)
+	fmt.Println("Keep this window open. Press Ctrl+C to end.")
 	if runtime.GOOS == "windows" && !*headless {
 		exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", base).Start()
 	}
