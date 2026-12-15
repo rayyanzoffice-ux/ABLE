@@ -4,7 +4,7 @@ An offline-first student research prototype for AWS × IEEE HACKDAY 2026, NUTECH
 
 **Demonstration only. Use fictional aliases and requests. This is not a certified medical device, clinical monitoring tool, emergency dispatch service or substitute for a nurse-call system. Human webcam reliability and clinical outcomes have not been validated.**
 
-The project was previously called NAYAN AI. The existing repository URL, launcher filenames and protocol identifiers are retained for compatibility.
+The project was previously called NAYAN AI. The repository is now named ABLE: https://github.com/rayyanzoffice-ux/ABLE. Legacy launcher filenames and protocol identifiers are retained for compatibility.
 
 ## Run on Windows
 - Requirements for building: Go 1.23 or newer, Python 3.10+, Chrome or Edge, a webcam for optional blink control. No API keys, accounts, subscriptions or cloud services.
