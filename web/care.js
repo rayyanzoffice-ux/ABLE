@@ -12,7 +12,7 @@ if(family){
   $('workspace').textContent='Family view';
   $('role').textContent='Switch to caregiver view';
   $('role').href='care.html';
-  document.title='NAYAN AI • Family';
+  document.title='ABLE • Family';
 }
 $('welcome').hidden=false;
 $('pair').onsubmit=async e=>{
@@ -113,7 +113,7 @@ $('list').onclick=e=>{
 $('picker').onchange=e=>choose(e.target.value);
 function choose(id){
   if(!id)return;
-  active=id;pinned=true;document.title='NAYAN Care';$('careNew').hidden=true;list();actions();
+  active=id;pinned=true;document.title='ABLE Care';$('careNew').hidden=true;list();actions();
   document.getElementById('e'+id)?.scrollIntoView({block:'nearest'});
 };
 function actions(){
@@ -181,7 +181,7 @@ function render(next){
   if(!requests.some(r=>r.id===active))pinned=false;
   if(!pinned && (!$('msg').value||!active))active=latest;
   if(active!==latest && $('msg').value && active)pinned=true;
-  if(prev.paired&&incoming.length){$('announce').textContent='New patient message. '+incoming.at(-1).text;document.title='New message · NAYAN Care';$('careNew').hidden=false;$('careNew').textContent='New message · View';if(!alarms.length)beep();}
+  if(prev.paired&&incoming.length){$('announce').textContent='New patient message. '+incoming.at(-1).text;document.title='New message · ABLE Care';$('careNew').hidden=false;$('careNew').textContent='New message · View';if(!alarms.length)beep();}
   feed.innerHTML=state.events.map(historyRow).join('')||'<p>Messages from this board will appear here. You can ask a question below.</p>';
   list();actions();
   if(added&&!pinned)feed.scrollTop=feed.scrollHeight;
@@ -246,6 +246,6 @@ $('export').onclick=()=>{
  if(!confirm('Export this fictional demonstration conversation to a local JSON file?'))return;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({profile:state.profile,events:state.events},null,2)],{type:'application/json'}));a.download='nayan-demo-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
-$('careNew').onclick=()=>{ $('careNew').hidden=true;document.title='NAYAN Care';$('feed').scrollTop=$('feed').scrollHeight;};
+$('careNew').onclick=()=>{ $('careNew').hidden=true;document.title='ABLE Care';$('feed').scrollTop=$('feed').scrollHeight;};
 Net.start(family?'family':'care',render);
 })();
