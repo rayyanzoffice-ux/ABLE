@@ -36,7 +36,7 @@ const pages=[
 pages.forEach(([title,keys],i)=>{
   const cards=[...Board.groups.replies.slice(0,2),['Stop','رک جائیں','Ruk jayein','','','','pause'],...keys.flatMap(k=>Board.groups[k])];
   document.querySelector('main').insertAdjacentHTML('beforeend',`<section>
-  <header><h1>NAYAN AI &nbsp; / &nbsp; ${title}</h1><span>${i+1} / 4</span></header>
+  <header><h1>ABLE &nbsp; / &nbsp; ${title}</h1><span>${i+1} / 4</span></header>
   <p>Agree on a yes and no signal first. Point to each choice and wait for a response.</p>
   <article>${cards.map(c=>`<div>${Board.icon(c[6])}${c[0]}<b lang="ur" dir="rtl">${c[1]}</b><small>${c[2]}</small></div>`).join('')}</article>
   <footer>Read the selection back. Ask for confirmation. Silence never means yes.<span>Research prototype</span></footer>
