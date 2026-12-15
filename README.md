@@ -1,8 +1,10 @@
-# NAYAN AI — Adaptive Assistive Communication
+# ABLE — Adaptive Bridge for Language and Expression
 
-An offline-first student research prototype for AWS × IEEE HACKDAY 2026, NUTECH (December 15). NAYAN helps a person who has difficulty speaking select a clear message with picture-and-text cards using touch, a keyboard-emulating switch, or deliberate webcam blinks, and lets a caregiver respond and clarify meaning.
+An offline-first student research prototype for AWS × IEEE HACKDAY 2026, NUTECH (December 15). ABLE helps a person who has difficulty speaking select a clear message with picture-and-text cards using touch, a keyboard-emulating switch, or deliberate webcam blinks, and lets a caregiver respond and clarify meaning.
 
 **Demonstration only. Use fictional aliases and requests. This is not a certified medical device, clinical monitoring tool, emergency dispatch service or substitute for a nurse-call system. Human webcam reliability and clinical outcomes have not been validated.**
+
+The project was previously called NAYAN AI. The existing repository URL, launcher filenames and protocol identifiers are retained for compatibility.
 
 ## Run on Windows
 - Requirements for building: Go 1.23 or newer, Python 3.10+, Chrome or Edge, a webcam for optional blink control. No API keys, accounts, subscriptions or cloud services.
@@ -35,7 +37,7 @@ Go standard-library relay with session-scoped pairing, in-memory event history a
 See docs/VALIDATION.md and tests/. Automated browser tests use simulated gestures and fictional data, not human gaze measurements. Actual sound pressure, webcam calibration, blink accuracy across users, clinical suitability and network-disconnection recovery require additional testing. Pairing requires a trusted local device. The ward edition intentionally does not expose its services to the LAN or internet.
 
 ## Original contributions and tool disclosure
-The team's proposed contribution is an integrated, offline workflow combining accessible selection and draft preservation, explicit confirmation, multilingual preset requests, caregiver clarification, three isolated demo beds, and synchronized demo SOS cancellation. MediaPipe provides the face landmarks; NAYAN implements the interaction logic. See ORIGINAL_CONTRIBUTIONS.md, THIRD_PARTY_NOTICES.md and MODEL_LICENSES.md. Development used ChatGPT AI-assisted research, implementation and tests. AWS and Kiro were not used; neither is required by the supplied rulebook. No claim of invented eye tracking or clinical efficacy.
+The team's proposed contribution is an integrated, offline workflow combining accessible selection and draft preservation, explicit confirmation, multilingual preset requests, caregiver clarification, three isolated demo beds, and synchronized demo SOS cancellation. MediaPipe provides the face landmarks; ABLE implements the interaction logic. See ORIGINAL_CONTRIBUTIONS.md, THIRD_PARTY_NOTICES.md and MODEL_LICENSES.md. Development used ChatGPT AI-assisted research, implementation and tests. AWS and Kiro were not used; neither is required by the supplied rulebook. No claim of invented eye tracking or clinical efficacy.
 
 ## License
 MIT for project-owned code. Bundled dependencies, fonts and model assets retain their original licenses. See LICENSE, notices/, web/vision/ and THIRD_PARTY_NOTICES.md.
