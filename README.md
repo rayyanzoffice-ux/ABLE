@@ -6,7 +6,25 @@ An offline-first student research prototype for AWS × IEEE HACKDAY 2026, NUTECH
 
 The project was previously called NAYAN AI. The repository is now named ABLE: https://github.com/rayyanzoffice-ux/ABLE. Legacy launcher filenames and protocol identifiers are retained for compatibility.
 
-## Run on Windows
+## Download and run — Windows
+
+[![Download ABLE for Windows](https://img.shields.io/badge/Download_ABLE-Windows_64--bit-158478?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/rayyanzoffice-ux/ABLE/releases/latest/download/ABLE.exe)
+
+**[Download ABLE.exe (Windows 64-bit)](https://github.com/rayyanzoffice-ux/ABLE/releases/latest/download/ABLE.exe)** — approximately 34 MB.
+
+1. Download the executable and double-click it. No installation, Python, Go, account, API key or internet connection is required after download.
+2. Your default browser opens the patient and ward dashboards. Use a current Chrome or Edge browser for optional webcam control. Allow camera access if using blink mode.
+3. Keep the ABLE console open. Close it or press Ctrl+C to stop the local application.
+
+The portable edition runs on loopback ports 8843, 8853 and 8863. If a port is already occupied, close the conflicting program or use `ABLE.exe -ward-base 8943` in a terminal. Windows may display a reputation warning because this student build is not digitally signed; download only from this repository and verify the release SHA-256 checksum. No administrator privileges are needed.
+
+[Release files and checksum](https://github.com/rayyanzoffice-ux/ABLE/releases/latest) · [Demo video](https://github.com/rayyanzoffice-ux/ABLE/releases/download/hackday-demo-2026/ABLE-One-Minute-Demo.mp4)
+
+License and bundled dependency notices are embedded and available while running at http://127.0.0.1:8843/licenses.
+
+The existing source-build instructions below remain available for developers.
+
+## Run from source on Windows
 - Requirements for building: Go 1.23 or newer, Python 3.10+, Chrome or Edge, a webcam for optional blink control. No API keys, accounts, subscriptions or cloud services.
 - Clone this repository, then run `Build_Windows.bat` (or `go build -trimpath -o NAYAN.exe .`).
 - Run `Start_NAYAN_Ward.bat`. It starts three independent loopback-only Go relays and Python frontend servers. Open the patient board at http://127.0.0.1:8743/ and ward at http://127.0.0.1:8743/ward.html. Additional patient boards are on 8753 and 8763.

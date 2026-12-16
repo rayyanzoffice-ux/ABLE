@@ -29,7 +29,7 @@ import (
 	"unicode/utf8"
 )
 
-//go:embed web
+//go:embed web LICENSE notices THIRD_PARTY_NOTICES.md MODEL_LICENSES.md
 var assets embed.FS
 
 type Device struct {
@@ -363,6 +363,8 @@ func main() {
 	stop := flag.Bool("stop", false, "Stop local server")
 	check := flag.Bool("check", false, "Verify embedded files")
 	headless := flag.Bool("no-open", false, "Don't open browser")
+	portable := flag.Bool("portable", strings.HasPrefix(strings.ToLower(os.Args[0][strings.LastIndexAny(os.Args[0], "/\\")+1:]), "able"), "Start standalone three-bed ABLE edition")
+	wardBase := flag.Int("ward-base", 8843, "Standalone ward base port")
 	flag.Parse()
 	base := "http://127.0.0.1:" + *port + "/"
 	if *stop {
@@ -388,6 +390,17 @@ func main() {
 	}
 	if *check {
 		fmt.Println("Core web files present. Check devices and installed local voices in the browser.")
+		return
+	}
+	if *portable {
+		if err := runPortable(*wardBase, *headless); err != nil {
+			log.Print(err)
+			if runtime.GOOS == "windows" && !*headless {
+				fmt.Println("Press Enter to close.")
+				fmt.Scanln()
+			}
+			os.Exit(1)
+		}
 		return
 	}
 	urls := []string{}
